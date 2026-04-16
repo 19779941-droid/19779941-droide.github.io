@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Te Amo</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+/* Texto 3D */
+h1 {
+    font-size: 70px;
+    color: #fff;
+    text-align: center;
+    text-shadow: 
+        2px 2px 0 #ff4d6d,
+        4px 4px 0 #ff1e56,
+        6px 6px 0 #c9184a,
+        8px 8px 15px rgba(0,0,0,0.3);
+    animation: latido 1s infinite;
+}
+
+/* Animación tipo latido */
+@keyframes latido {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Corazones flotando */
+.corazon {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    transform: rotate(45deg);
+    animation: flotar 6s infinite;
+}
+
+.corazon::before,
+.corazon::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    border-radius: 50%;
+}
+
+.corazon::before {
+    top: -10px;
+    left: 0;
+}
+
+.corazon::after {
+    left: -10px;
+    top: 0;
+}
+
+@keyframes flotar {
+    0% {
+        bottom: -50px;
+        opacity: 0;
+        transform: translateX(0) rotate(45deg);
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        bottom: 100%;
+        transform: translateX(100px) rotate(45deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>💖 TE AMO MUCHO 💖</h1>
+
+<!-- Corazones -->
+<div class="corazon" style="left:10%; animation-delay:0s;"></div>
+<div class="corazon" style="left:20%; animation-delay:2s;"></div>
+<div class="corazon" style="left:40%; animation-delay:4s;"></div>
+<div class="corazon" style="left:60%; animation-delay:1s;"></div>
+<div class="corazon" style="left:80%; animation-delay:3s;"></div>
+
+</body>
+</html>
